@@ -5,7 +5,9 @@ import { UsersModule } from './users/users.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
 import { User } from './users/entities/user.entity';
-
+import { PhotoModule } from './photo/photo.module';
+import { Photo } from './photo/entities/photo.entity';
+import { AuthModule } from './auth/auth.module';
 @Module({
   imports: [
     UsersModule,
@@ -16,9 +18,11 @@ import { User } from './users/entities/user.entity';
       username: 'root',
       password: '',
       database: 'nesttest',
-      entities: [User],
+      entities: [User , Photo],
       synchronize: true,
     }),
+    PhotoModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],

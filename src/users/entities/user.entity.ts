@@ -1,5 +1,5 @@
-
-import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
+import { Photo } from 'src/photo/entities/photo.entity';
+import { Entity, Column, PrimaryGeneratedColumn, OneToMany } from 'typeorm';
 
 @Entity()
 export class User {
@@ -12,6 +12,18 @@ export class User {
   @Column()
   lastName: string;
 
+  @Column({ unique: true })
+  email: string;
+
+  @Column()
+  username: string;
+
+  @Column()
+  password: string;
+
   @Column({ default: true })
   isActive: boolean;
+
+  @OneToMany((type) => Photo, (photo) => photo.userId)
+  photos: Photo[];
 }

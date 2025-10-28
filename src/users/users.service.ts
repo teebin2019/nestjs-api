@@ -24,6 +24,10 @@ export class UsersService {
     return this.usersRepository.findOneBy({ id });
   }
 
+  async findUserName(username: string): Promise<User | null> {
+    return this.usersRepository.findOne({ where: { username } });
+  }
+
   update(id: number, updateUserDto: UpdateUserDto) {
     return this.usersRepository.update(id, updateUserDto);
   }
